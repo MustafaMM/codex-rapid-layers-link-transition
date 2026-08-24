@@ -20,7 +20,7 @@
 			holdImage: config.holdImage || images[ images.length - 1 ] || '',
 			staggerMs: clamp( config.staggerMs, 60, 400 ),
 			slideMs: clamp( config.slideMs, 350, 1200 ),
-			holdMs: clamp( config.holdMs, 400, 1800 ),
+			holdMs: clamp( config.holdMs, 1, 1800 ),
 			background: /^#[0-9a-f]{3,8}$/i.test( config.background || '' ) ? config.background : '#111214',
 			destinationReveal: config.destinationReveal !== false,
 		};
@@ -335,4 +335,3 @@
 		init();
 	}
 }() );
-

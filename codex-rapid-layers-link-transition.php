@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Codex Rapid Layers Link Transition for Elementor
  * Description: Adds an opt-in rapid image-layer page transition to ordinary linked Elementor elements.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Codex
  * Text Domain: codex-rapid-layers-link-transition
  * Requires at least: 6.2
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class CRLT_Rapid_Layers_Link_Transition {
-	const VERSION     = '1.1.0';
+	const VERSION     = '1.1.1';
 	const OPTION_KEY  = 'crlt_enabled';
 	const ARRIVAL_KEY = 'crlt:arrival:v1';
 
@@ -173,9 +173,9 @@ final class CRLT_Rapid_Layers_Link_Transition {
 			array(
 				'label'     => esc_html__( 'Final full-screen hold (ms)', 'codex-rapid-layers-link-transition' ),
 				'type'      => \Elementor\Controls_Manager::NUMBER,
-				'min'       => 400,
+				'min'       => 1,
 				'max'       => 1800,
-				'step'      => 10,
+				'step'      => 1,
 				'default'   => 900,
 				'condition' => array( self::OPTION_KEY => 'yes' ),
 			)
@@ -249,7 +249,7 @@ final class CRLT_Rapid_Layers_Link_Transition {
 			'holdImage'         => $hold_url,
 			'staggerMs'         => $this->clamp_int( isset( $settings['crlt_stagger_ms'] ) ? $settings['crlt_stagger_ms'] : 130, 60, 400 ),
 			'slideMs'           => $this->clamp_int( isset( $settings['crlt_slide_ms'] ) ? $settings['crlt_slide_ms'] : 650, 350, 1200 ),
-			'holdMs'            => $this->clamp_int( isset( $settings['crlt_final_hold_ms'] ) ? $settings['crlt_final_hold_ms'] : 900, 400, 1800 ),
+			'holdMs'            => $this->clamp_int( isset( $settings['crlt_final_hold_ms'] ) ? $settings['crlt_final_hold_ms'] : 900, 1, 1800 ),
 			'background'        => ! empty( $settings['crlt_background'] ) ? sanitize_hex_color( $settings['crlt_background'] ) : '#111214',
 			'destinationReveal' => ! isset( $settings['crlt_destination_reveal'] ) || 'yes' === $settings['crlt_destination_reveal'],
 		);

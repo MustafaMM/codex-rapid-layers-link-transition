@@ -1,0 +1,72 @@
+.crlt-overlay,
+.crlt-overlay * {
+	box-sizing: border-box;
+}
+
+.crlt-overlay {
+	--crlt-background: #111214;
+	position: fixed;
+	inset: 0;
+	z-index: 2147483000;
+	overflow: hidden;
+	inline-size: 100vw;
+	block-size: 100vh;
+	background: var(--crlt-background);
+	pointer-events: none;
+	contain: strict;
+}
+
+.crlt-layer {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	inline-size: 100%;
+	block-size: 100%;
+	transform: translate3d(0, 101%, 0);
+	will-change: transform;
+	backface-visibility: hidden;
+}
+
+.crlt-layer-media {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	background-color: var(--crlt-background);
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: cover;
+	transform: translate3d(0, -101%, 0);
+	will-change: transform;
+	backface-visibility: hidden;
+}
+
+.crlt-overlay--reduced {
+	opacity: 0;
+	transition: opacity 180ms ease;
+}
+
+.crlt-overlay--reduced.crlt-overlay--visible {
+	opacity: 1;
+}
+
+body.crlt-locked {
+	overflow: hidden !important;
+}
+
+html.crlt-arriving::before {
+	background-color: var(--crlt-arrival-background, #111214) !important;
+	background-image: var(--crlt-arrival-image, none) !important;
+	background-position: center center !important;
+	background-repeat: no-repeat !important;
+	background-size: cover !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.crlt-layer,
+	.crlt-layer-media {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
